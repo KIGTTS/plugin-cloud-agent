@@ -1,8 +1,9 @@
 {
   "id": "tools.cloud-agent",
   "name": "AI 助手",
-  "version": "0.9.32",
-  "versionCode": 36,
+  "version": "0.9.33",
+  "versionCode": 37,
+  "author": "KIGTTS",
   "entryClass": "com.kigtts.tools.agent.CloudAgentPlugin",
   "apiVersion": 31,
   "minSdk": 26,

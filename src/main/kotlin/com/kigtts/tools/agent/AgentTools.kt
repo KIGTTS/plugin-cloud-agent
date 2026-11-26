@@ -54,6 +54,9 @@ class AgentTools(private val environment: PluginEnvironment, private val history
         add(tool("list_files", "列出本插件workspace/、drafts/、imports/或exports/中的文件。", "path", stringSchema()))
         add(tool("draft_lua", "创建或更新Lua插件草稿。manifest={id,name,version,permissions:[app-control/quick-text-read/quick-text-write/stickers-read/stickers-write子集]}。main.lua return {contributions=function(ctx) return {settingsEntries={{id='entry',label='工具',pageId='main',icon='NONE',cardId='extensions'}}} end,pages=function(ctx) return {{id='main',title='工具',blocks={{type='actions',actions={{id='go',label='运行'}}}}}} end,execute=function(action,ctx) return {type='message',text='完成'} end}。contributions直接返回actions/drawerEntries/settingsEntries对象，pages直接返回数组，不加contributions/pages外壳；按钮用actions，不用items。没有pcall/xpcall、string.rep/format、require/os/io/debug；host.data.read缺失文件返回空串，write仅execute可用。host.app/quick/stickers调用SDK command，host.asset.read只读自身assets。test(ctx)可作自检。安装后必须lua list检查enabled/error并test，错误时先修复。source为源码，生成后deliver_lua安装启用。", "manifest", objectSchema(), "source" to stringSchema()))
         add(tool("deliver_lua", "将draft_lua返回的path交给runtime.lua校验并安装启用。请求批准模式先征得用户同意，完全访问则直接安装，必须按completed回执判断结果。", "path", stringSchema()))
+        add(namedTool("plugin_template", "读取 APK 内置的 Lua 和原生插件示例。operation=list 查看预设版本和 ID；files 列出文件；read 按 path 和 offset 读取文本，按 nextOffset 继续；create 使用 name 与反向域名 packageName 打开编辑器源码审核，用户保存后才创建。", listOf("operation"),
+            "operation" to "string", "preset" to "string", "path" to "string", "offset" to "integer",
+            "name" to "string", "packageName" to "string", "author" to "string"))
     }
     suspend fun execute(call: ToolCall): ToolResult {
         val args = toolInput { PluginJson.parseToJsonElement(call.arguments).jsonObject }
@@ -71,6 +74,13 @@ class AgentTools(private val environment: PluginEnvironment, private val history
             "resize_image", "svg_edit" -> vectorEditing.execute(call, args)
             "web_ui_guide", "browser_screenshot", "read_image", "send_image", "icon_catalog", "render_svg", "import_icon" -> visual.execute(call, args)
             "create_page" -> pages.create(call.id, args)
+            "plugin_template" -> {
+                val reply = requireNotNull(environment.appBroker).request(AppCommand.ManagedCall(
+                    "editor.presets", "editor-template", args))
+                val pending = reply is AppReply.Data && reply.value["pending"]?.jsonPrimitive?.booleanOrNull == true
+                ToolResult(PluginJson.encodeToString(reply), pause = pending, reviewKind = ReviewKind.EXTERNAL,
+                    summary = if (pending) "预设源码已打开，请在插件编辑器保存项目后继续" else null)
+            }
             "lua" -> {
                 val inputs = args.mapValues { it.value.jsonPrimitive.content }
                 val reply = requireNotNull(environment.appBroker).request(AppCommand.PluginCall("runtime.lua", "agent", inputs))
@@ -161,6 +171,9 @@ class AgentTools(private val environment: PluginEnvironment, private val history
         catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (error: Exception) { ToolResult(buildJsonObject { put("error", "WEB_UNAVAILABLE"); put("message", error.message?.take(200) ?: "暂时无法联网") }.toString()) }
     fun readOnly(call: ToolCall): Boolean {
+        if (call.name == "plugin_template") return runCatching {
+            PluginJson.parseToJsonElement(call.arguments).jsonObject["operation"]?.jsonPrimitive?.content in setOf("list", "files", "read")
+        }.getOrDefault(false)
         if (call.name in setOf("conversation_history", "ask_user", "image_search", "download_image", "read_quick_image", "image_edit", "resize_image", "svg_edit")) return true
         if (call.name in setOf("inspect_file", "send_file", "download_media", "analyze_audio", "analyze_video", "analyze_asset", "fit_data")) return true
         if (call.name == "browser") return runCatching { PluginJson.parseToJsonElement(call.arguments).jsonObject["operation"]?.jsonPrimitive?.content !in browserInputOperations }.getOrDefault(false)
