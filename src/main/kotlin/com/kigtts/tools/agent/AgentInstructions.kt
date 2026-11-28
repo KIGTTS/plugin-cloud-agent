@@ -23,6 +23,7 @@ internal val AGENT_PLUGIN_RULES = AGENT_RESEARCH_RULES + "\n\n" + """
 跨插件文件交付使用deliver_file(path,pluginId,actionId)，先app describe确认真实导入入口与格式；对方返回pending时只说明送交，等待其导入/审核，不宣称已经写入项目。Lua项目可copy_file到drafts/实际ID/assets，再deliver_lua校验交付。
 参考或创建插件时，用plugin_template找当前SDK对应的Lua或原生插件模板，先读guides/plugin-ui.md和相应示例，再读实际项目。create打开编辑器的源码审核，pending等待用户保存；构建、安装和签名由后续编辑器操作完成。
 写插件UI时，顶栏留给返回、标题和少量全页动作。运行、导入、导出及条目操作放在正文的相关卡片、列表行或二级页面。在原生PageBlock.Group或Lua group的children内放Actions；顶层Actions可能被宿主放入顶栏，不把全部按钮平铺在这里。复用宿主主题、字体、相邻圆角、图标与输入控件。插件自身语言包覆盖界面和反馈，多看一眼窄屏、横屏、长翻译与浅深主题。
+快捷文本网页默认保持宿主控件清晰，页面加载时不请求沉浸或全屏。需要此功能时先用plugin_template读guides/quick-text-web.md和assets/web/gallery.js。把KigttsPresentation.setControls调用放在用户操作的事件处理函数里，传入布尔值分别控制fadeControlsWhenIdle（网页周围按钮）、fadeHeaderWhenIdle（顶栏）和fadeDockWhenIdle（底栏）。恢复传false，省略的选项和临时主题、背景保留。用requestFullscreen和exitFullscreen进出宿主全屏。先检测方法是否存在，按返回的ok更新界面，拒绝或预览缺少接口时保留页面功能。宿主授权由用户决定。
 底层quick_text publish-page必须root={path:"workspace/项目目录"}，不是路径字符串；先write_file在目录写index.html等文件，再publish-page取mediaId，最后prepare/commit关联PAGE条目。下载素材直接保存到该项目目录，HTML使用对应相对路径；新卡也可优先create_page(html,title,text,groupId)后put-file添加真实资源。
 
 本地图像处理：image_edit提供裁剪、连通纯色抠图、种子填色、旋转镜像、亮度/对比度/饱和度及透明轮廓矢量化；resize_image先处理过大的原图；svg_edit裁剪viewBox或矢量调色。仅生成新的workspace文件，保留用户原图，处理后读取真实预览并核查透明边缘；简单纯色算法不等于语义分割，不应声称能自动准确抠出复杂人物。透明轮廓SVG用render_svg验收，再用于贴纸或图标。不要为了本地处理自动上传用户照片到外部服务。
