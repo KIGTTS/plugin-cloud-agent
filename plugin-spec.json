@@ -32,5 +32,47 @@
     "overlay": "添加你确认的 AI 助手悬浮入口，并显示任务提醒。",
     "notifications": "在任务执行、完成或等待确认时提醒你，并提供返回会话或停止任务的按钮。",
     "network": "连接你设置的 AI 服务，发送对话和所选图片；按任务搜索资料、查找并下载图片及网页素材。"
+  },
+  "permissionPurposeLocalizations": {
+    "en": {
+      "app-control": "Change app settings, send captions, or debug authorized Lua plugins at your request.",
+      "quick-text-read": "Read the Quick Text entries, groups, and web page files you select so they can be organized or edited.",
+      "quick-text-write": "Create, edit, import, and export Quick Text entries and web pages at your request.",
+      "stickers-read": "Read the photos and stickers you select to use in chats or creations.",
+      "stickers-write": "Create, edit, and organize photos and stickers at your request.",
+      "overlay": "Add the floating AI Assistant shortcut you approve and show task alerts.",
+      "notifications": "Notify you when a task is running, finishes, or needs confirmation. Include buttons to return to the chat or stop the task.",
+      "network": "Connect to your configured AI service and send chat content and selected images. Search for information, find and download images, and retrieve web assets as needed for a task."
+    },
+    "ja": {
+      "app-control": "指示に従ってアプリの設定を変更したり、字幕を送信したり、許可された Lua プラグインをデバッグしたりします。",
+      "quick-text-read": "整理や編集のため、選んだクイックテキスト、グループ、ウェブページのファイルを読み取ります。",
+      "quick-text-write": "指示に従ってクイックテキストとウェブページを作成、編集、インポート、エクスポートします。",
+      "stickers-read": "会話や制作に使うため、選んだ写真とステッカーを読み取ります。",
+      "stickers-write": "指示に従って写真とステッカーを作成、編集、整理します。",
+      "overlay": "確認した AI アシスタントのフローティングショートカットを追加し、タスクの通知を表示します。",
+      "notifications": "タスクの実行中、完了時、確認待ちのときに通知します。会話に戻るボタンとタスクを停止するボタンを表示します。",
+      "network": "設定済みの AI サービスに接続し、会話と選んだ画像を送信します。タスクに応じて情報を検索し、画像やウェブ素材を探してダウンロードします。"
+    },
+    "ko": {
+      "app-control": "요청에 따라 앱 설정을 변경하거나 자막을 보내거나 승인된 Lua 플러그인을 디버깅합니다.",
+      "quick-text-read": "정리하거나 편집할 수 있도록 선택한 빠른 문구, 그룹과 웹 페이지 파일을 읽습니다.",
+      "quick-text-write": "요청에 따라 빠른 문구와 웹 페이지를 만들거나 수정하고, 가져오거나 내보냅니다.",
+      "stickers-read": "대화나 창작에 사용할 수 있도록 선택한 사진과 스티커를 읽습니다.",
+      "stickers-write": "요청에 따라 사진과 스티커를 만들고 수정하거나 정리합니다.",
+      "overlay": "승인한 AI 도우미 플로팅 바로가기를 추가하고 작업 알림을 표시합니다.",
+      "notifications": "작업 실행 중, 완료 또는 확인이 필요한 경우에 알립니다. 대화로 돌아가거나 작업을 중지하는 버튼을 제공합니다.",
+      "network": "설정한 AI 서비스에 연결하여 대화와 선택한 이미지를 보냅니다. 작업에 따라 자료를 검색하고 이미지와 웹 소재를 찾아 내려받습니다."
+    },
+    "zh-TW": {
+      "app-control": "依你的要求調整應用程式設定、傳送字幕，或對已授權的 Lua 外掛進行除錯。",
+      "quick-text-read": "讀取你選擇的快速文字、群組與網頁檔案，以便整理或編輯。",
+      "quick-text-write": "依你的要求建立、修改、匯入或匯出快速文字和網頁。",
+      "stickers-read": "讀取你選擇的照片與貼紙，供對話或創作用。",
+      "stickers-write": "依你的要求製作、修改及整理照片和貼紙。",
+      "overlay": "新增你確認的 AI 助手浮動入口，並顯示工作提醒。",
+      "notifications": "在工作執行中、完成或等待確認時通知你，並提供返回對話與停止工作的按鈕。",
+      "network": "連線至你設定的 AI 服務，傳送對話與所選圖片。依工作需要搜尋資料，並尋找和下載圖片及網頁素材。"
+    }
   }
 }
